@@ -12,11 +12,22 @@ if TYPE_CHECKING:
 ITEM_NAME_TO_ID: Dict[str,int] = {}
 DEFAULT_ITEM_CLASSIFICATIONS: Dict[str,ItemClassification] = {}
 
+FILLER_ITEMS:list[str] = []
+
 class ICEwallItem(Item):
     game = game_name
 
 def get_random_filler_item_name(world: ICEwallWorld) -> str:
-    return filler_items[0]
+    if len(FILLER_ITEMS) == 0:
+        if world.options.damage_multiplier.value:
+            FILLER_ITEMS.append(filler_items[0])
+        if world.options.projectile_size_multiplier.value:
+            FILLER_ITEMS.append(filler_items[1])
+        if world.options.projectile_speed_multiplier.value:
+            FILLER_ITEMS.append(filler_items[2])
+        if world.options.score_multiplier.value or len(FILLER_ITEMS) == 0:
+            FILLER_ITEMS.append(filler_items[3])
+    return FILLER_ITEMS[world.random.randint(0, len(FILLER_ITEMS)-1)]
 
 def initialize_item_dicts() -> Dict[str,int]:
     if not ITEM_NAME_TO_ID:
@@ -43,7 +54,7 @@ def create_item_with_correct_classification(world: ICEwallWorld, name: str) -> I
     return ICEwallItem(name, DEFAULT_ITEM_CLASSIFICATIONS[name], ITEM_NAME_TO_ID[name], world.player)
 
 def create_all_items(world: ICEwallWorld) -> None:
-    starting_ship_name = f"{list(ship_name_to_key.keys())[0]} ({difficulties[0]})"
+    starting_ship_name = f"{list(ship_name_to_key.keys())[world.options.starting_ship.value]} ({difficulties[world.options.starting_difficulty.value]})"
     starting_ship = world.create_item(starting_ship_name)
     world.push_precollected(starting_ship)
 

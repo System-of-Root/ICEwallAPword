@@ -50,7 +50,13 @@ def create_regular_locations(world: ICEwallWorld) -> None:
 def create_goal(world: ICEwallWorld) -> None:
     ships: list[str] = []
     for ship_name in ship_name_to_key:
-        for difficulty in difficulties:
-            ships.append(f"{ship_name} ({difficulty})")
-    world.multiworld.completion_condition[world.player] = lambda state: state.has_all(ships, world.player)
+        if world.options.difficulty.value == 0:
+            ships.append(f"{ship_name} (hard)")
+        else:
+            for difficulty in difficulties:
+                ships.append(f"{ship_name} ({difficulty})")
+
+    if world.options.difficulty.value == 0 and world.options.ship_count.value > 10:
+        world.options.ship_count.value = 10
+    world.multiworld.completion_condition[world.player] = lambda state: state.has_from_list(ships, world.player, world.options.ship_count.value)
     pass

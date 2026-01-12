@@ -18,7 +18,7 @@ game_name = "ICEwall"
 
 bosses = ["Brain","Pirate","Tiger","Death","ROTN"]
 
-filler_items = ["ICEwall Filler Item"]
+filler_items = ["Damage Multiplier", "Projectile Size Multiplier", "Projectile Speed Multiplier", "Score Multiplier"]
 
 disks = [
     "Warrior",
